@@ -2,6 +2,7 @@ const categoryContainer = document.getElementById('categoryContainer')
 const plantContainer = document.getElementById('plantContainer')
 const loadingContainer = document.getElementById('loading')
 const my_modal_5 = document.getElementById('my_modal_5')
+const totalPrice = document.getElementById('totalPrice')
 
 const loadingOn = () => {
     loadingContainer.classList.remove('hidden')
@@ -89,7 +90,7 @@ const displayPlants = (plants) => {
                     <div class="badge badge-outline badge-success my-2">${category} </div>
                     <div class="card-actions justify-between items-center my-4">
                         <p> $ <span> ${price}</p>
-                        <button class="btn btn-success">Buy Now</button>
+                        <button class="btn btn-success" onclick="addToCart('${name}', ${price} ,${id})">Add to cart</button>
                     </div>
                 </div>
             </div> 
@@ -97,6 +98,52 @@ const displayPlants = (plants) => {
         plantContainer.append(div)
     })
     loadingOff()
+}
+
+// Addo to cart
+let cart = []
+const cartContainer = document.getElementById('cartContainer')
+const addToCart = (name, price, id) => {
+
+    const existItem = cart.find(item => item.id === id)
+    if (existItem) {
+        existItem.quantity += 1
+    } else {
+        cart.push({
+            name, price, id,
+            quantity: 1
+        })
+    }
+    displayCart()
+    console.log(name, price, id);
+
+}
+const displayCart = () => {
+    cartContainer.innerHTML = ''
+    let total = 0
+    cart.forEach(item => {
+        total = total + item.price * item.quantity
+        const newDiv = document.createElement('div')
+        newDiv.innerHTML = ` <div class="card card-body bg-amber-100 my-5">
+                <div class="flex justify-between text-xl items-center">
+                    <div class="">
+                        <p class=" font-bold">${item.name}</p>
+                        <p >$ ${item.price} X ${item.quantity} </p>
+                    </div>
+                    <p class="text-right cursor-pointer" onclick ="removeCart(${item.id})" >X</p>
+                </div>
+                <p class="text-right text-xl"> ${item.price * item.quantity}  </p>
+            </div>`
+        cartContainer.append(newDiv)
+    })
+    totalPrice.innerHTML = total
+}
+
+// remove cart
+const removeCart = (id) => {
+    const updateCartElement = cart.filter(item => item.id != id)
+    cart = updateCartElement
+    displayCart()
 }
 
 
