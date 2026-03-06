@@ -12,9 +12,9 @@
 
 <body>
 
-    <section class="grid grid-cols-12 gap-5 max-w-11/12 mx-auto">
+    <section class="grid grid-cols-12 gap-5 max-w-11/12 mx-auto items-start">
         <!-- left div -->
-        <div id="categoryContainer" class=" col-span-3 card card-body shadow-2xl b">
+        <div id="categoryContainer" class="sticky top-0 mt-2 col-span-3 card card-body shadow-2xl bg-white z-10">
             <h1 class="text-2xl font-bold text-center">Categories</h1>
             <button id="alltreesBtn" class="btn categoryBtn">All trees</button>
 
@@ -30,12 +30,15 @@
 
         </div>
         <!-- right div -->
-        <div class=" col-span-3 card card-body shadow-2xl ">
+        <div class=" col-span-3 card card-body shadow-2xl sticky top-0">
 
         </div>
     </section>
 
-
+    <!-- Open the modal using ID.showModal() method -->
+    <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
+       
+    </dialog>
     <script src="script.js"></script>
 </body>
 

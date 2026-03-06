@@ -1,6 +1,7 @@
 const categoryContainer = document.getElementById('categoryContainer')
 const plantContainer = document.getElementById('plantContainer')
 const loadingContainer = document.getElementById('loading')
+const my_modal_5 = document.getElementById('my_modal_5')
 
 const loadingOn = () => {
     loadingContainer.classList.remove('hidden')
@@ -41,6 +42,7 @@ const selectedCategory = (category_Id, button) => {
     })
     button.classList.add('btn-success')
     loadPlantById(category_Id)
+
 }
 
 // step-5 
@@ -73,16 +75,16 @@ const displayPlants = (plants) => {
 
     plantContainer.innerHTML = ''
     plants.forEach(plant => {
-        const { image, name, description, category, price } = plant
+        const { image, name, description, category, price, id } = plant
         const div = document.createElement('div')
 
         div.innerHTML = `
          <div class=" bg-base-100 shadow-sm ">
-                <figure>
-                    <img src="${image}" alt="Shoes" class="w-full h-56" />
+                <figure onclick=loadDetails(${id})>
+                    <img src="${image}" alt="Shoes" class="w-full h-56 cursor-pointer" />
                 </figure>
                 <div class="p-2">
-                    <h2 class="card-title">${name}</h2>
+                    <h2  class="card-title cursor-pointer" onclick=loadDetails(${id})>${name}</h2>
                     <p class="line-clamp-2">${description}</p>
                     <div class="badge badge-outline badge-success my-2">${category} </div>
                     <div class="card-actions justify-between items-center my-4">
@@ -114,3 +116,60 @@ allTreesBtn.onclick = () => {
 
 loadPlants()
 loadCategory()
+
+
+
+const loadDetails = async (treeId) => {
+    try {
+        const res = await fetch(`https://openapi.programming-hero.com/api/plant/${treeId}`)
+        const data = await res.json()
+        const plant = data.plants
+        showModalDetails(plant)
+    } catch (error) {
+
+    }
+    my_modal_5.showModal()
+}
+
+const showModalDetails = (plant) => {
+    my_modal_5.innerHTML = ''
+    console.log(plant);
+    const { image, name, description, category, price, id } = plant
+    const newDiv = document.createElement('div')
+    console.log(plant);
+
+    newDiv.innerHTML = `
+             <div class="modal-box">
+            <h2 class="text-2xl font-bold text-green-800 mb-4">${name}</h2>
+
+            <div class="rounded-xl overflow-hidden mb-6">
+                <img src="${image}"
+                    alt="" class="w-full h-56  object-cover" />
+            </div>
+
+            <div class="flex items-center gap-2 mb-4">
+                <span class="text-gray-600 font-medium text-sm">Category:</span>
+                <span class="bg-indigo-600 text-white text-xs px-3 py-1 rounded-lg font-semibold">
+                    ${category}
+                </span>
+            </div>
+
+            <p class="text-gray-500 text-sm leading-relaxed mb-6">
+               ${description}
+            </p>
+
+            <div class="text-3xl font-bold text-green-600 mb-6">
+               $ ${price}
+            </div>
+            <div class="modal-action">
+                <form method="dialog">
+                    <!-- if there is a button in form, it will close the modal -->
+                    <button class="btn">Close</button>
+                </form>
+            </div>
+        </div>
+        `
+    my_modal_5.append(newDiv)
+
+
+}
